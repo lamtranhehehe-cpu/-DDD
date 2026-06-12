@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click on this pls</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom right, #ffd6e7, #ffeef5);
+        text-align: center;
+        overflow: hidden;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        margin-top: 200px;
+    }
+
+    h1 {
+        color: #ff4f8b;
+        font-size: 3rem;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    #yesBtn {
+        background-color: #ff4f8b;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #noBtn {
+        background-color: #cccccc;
+        position: absolute;
+    }
+
+    #result {
+        display: none;
+        margin-top: 100px;
+        font-size: 3rem;
+        color: #ff4f8b;
+        animation: pop 0.5s ease;
+    }
+
+    #finalPic {
+        width: 300px;
+        border-radius: 20px;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    @keyframes pop {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="question">
+    <h1>hi antonie :))) do you love me? </h1>
+
+    <button id="yesBtn">yes❤️</button>
+    <button id="noBtn">no😒 you ragebait me too much</button>
+</div>
+
+<div id="result">
+    awww I knew it!  <br>
+    I love you too 😽
+
+    <br><br>
+
+    <img src="Subject.png" alt="Cute Picture" id="finalPic">
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("result").style.display = "block";
+});
+
+// Initial position
+moveButton();
+</script>
+
+</body>
+</html>
